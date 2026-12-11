@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container mt-5">
+    <div class="card text-center border-success">
+        <div class="card-header bg-success text-white">
+            <h2>Thank You for Your Order!</h2>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title text-primary">Your Order Has Been Successfully Placed</h5>
+            <p class="card-text">
+                We appreciate your purchase and are currently processing your order. You will receive an email confirmation with your order details shortly.
+            </p>
+            <hr />
+            <div class="row">
+                <div class="col-md-6 text-start">
+                    <h5>Order Details</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item"><strong>Order ID:</strong> @TempData["orderid"].ToString()</li>
+                        <li class="list-group-item"><strong>Order Date:</strong> @Convert.ToDateTime(TempData["Date"]).ToString("dd-MM-yyyy hh:mm:ss tt")</li>
+                        <li class="list-group-item"><strong>Total Amount:</strong> @TempData["totalamount"].ToString()</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-start">
+                    <h5>Shipping Address</h5>
+                    <address>
+                        ViewBag.orders.NameJohn Doe<br />
+                        123 Main Street<br />
+                        New Delhi, 110001<br />
+                        India
+                    </address>
+                </div>
+            </div>
+            <hr />
+            <a href="@Url.Action("Default", "Employee")" class="btn btn-primary btn-lg mt-3">Continue Shopping</a>
+        </div>
+        <div class="card-footer text-muted">
+            Need Help? <a href="@Url.Action("Contact", "Support")">Contact Us</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,157 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\controllers\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\controllers\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\controllers\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\controllers\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\views\\login\\addshippingaddress.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\views\\login\\addshippingaddress.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\data\\employee_dal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\data\\employee_dal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|c:\\users\\sh318\\downloads\\e_health_products\\e_health_products\\e_health_products\\models\\tbl_employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C0517CD-B3FE-42D6-8E86-6D248B02D6AA}|E_Health_Products\\E_Health_Products.csproj|solutionrelative:e_health_products\\models\\tbl_employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\NCDC\\AppData\\Local\\Temp\\.vsdbgsrc\\6aca93962e77d118f0d9c2701f64244b854a66c29f310766ad9055653ab65533\\Views_Cart_OrderConfirmation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Program.cs",
+              "RelativeDocumentMoniker": "E_Health_Products\\Program.cs",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Program.cs",
+              "RelativeToolTip": "E_Health_Products\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.203Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AddshippingAddress.cshtml",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Views\\Login\\AddshippingAddress.cshtml",
+              "RelativeDocumentMoniker": "E_Health_Products\\Views\\Login\\AddshippingAddress.cshtml",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Views\\Login\\AddshippingAddress.cshtml",
+              "RelativeToolTip": "E_Health_Products\\Views\\Login\\AddshippingAddress.cshtml",
+              "ViewState": "AQIAAMMAAAAAAAAAAAAqwOYAAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-11T17:29:23.235Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cs",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Controllers\\Login.cs",
+              "RelativeDocumentMoniker": "E_Health_Products\\Controllers\\Login.cs",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Controllers\\Login.cs",
+              "RelativeToolTip": "E_Health_Products\\Controllers\\Login.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.24Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Controllers\\Employee.cs",
+              "RelativeDocumentMoniker": "E_Health_Products\\Controllers\\Employee.cs",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Controllers\\Employee.cs",
+              "RelativeToolTip": "E_Health_Products\\Controllers\\Employee.cs",
+              "ViewState": "AQIAABEAAAAAAAAAAAAxwPMAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.24Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\appsettings.json",
+              "RelativeDocumentMoniker": "E_Health_Products\\appsettings.json",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\appsettings.json",
+              "RelativeToolTip": "E_Health_Products\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-11T17:29:23.24Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Employee_DAL.cs",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Data\\Employee_DAL.cs",
+              "RelativeDocumentMoniker": "E_Health_Products\\Data\\Employee_DAL.cs",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Data\\Employee_DAL.cs",
+              "RelativeToolTip": "E_Health_Products\\Data\\Employee_DAL.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAAowGQAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.231Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "tbl_employee.cs",
+              "DocumentMoniker": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Models\\tbl_employee.cs",
+              "RelativeDocumentMoniker": "E_Health_Products\\Models\\tbl_employee.cs",
+              "ToolTip": "C:\\Users\\sh318\\Downloads\\E_Health_Products\\E_Health_Products\\E_Health_Products\\Models\\tbl_employee.cs",
+              "RelativeToolTip": "E_Health_Products\\Models\\tbl_employee.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAQAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.22Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Views_Cart_OrderConfirmation.cs",
+              "DocumentMoniker": "C:\\Users\\NCDC\\AppData\\Local\\Temp\\.vsdbgsrc\\6aca93962e77d118f0d9c2701f64244b854a66c29f310766ad9055653ab65533\\Views_Cart_OrderConfirmation.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\NCDC\\AppData\\Local\\Temp\\.vsdbgsrc\\6aca93962e77d118f0d9c2701f64244b854a66c29f310766ad9055653ab65533\\Views_Cart_OrderConfirmation.cs",
+              "ToolTip": "C:\\Users\\NCDC\\AppData\\Local\\Temp\\.vsdbgsrc\\6aca93962e77d118f0d9c2701f64244b854a66c29f310766ad9055653ab65533\\Views_Cart_OrderConfirmation.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\NCDC\\AppData\\Local\\Temp\\.vsdbgsrc\\6aca93962e77d118f0d9c2701f64244b854a66c29f310766ad9055653ab65533\\Views_Cart_OrderConfirmation.cs",
+              "ViewState": "AQIAACUAAAAAAAAAAABRwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T17:29:23.26Z",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

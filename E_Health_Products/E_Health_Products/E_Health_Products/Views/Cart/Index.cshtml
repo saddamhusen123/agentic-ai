@@ -1,0 +1,92 @@
+﻿@model List<CartItem>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-danger">YOUR SHOPPING CART</h2>
+
+    @if (Model.Any())
+    {
+        <form asp-action="UpdateQuantity" method="post">
+            <!-- Cart Table Card with Border -->
+            <div class="card border-2 border-primary">
+                <div class="card-header" style="background-color: olive; border-color: olive; color: white;">
+                    <h5 class="mb-0">SHOPPING CART</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped border">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>Products Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <!-- Display the image using the ProductURL -->
+                                        <img src="@item.ProductURL" alt="@item.ProductName" class="img-fluid" style="max-width: 100px; max-height: 100px;" />
+                                    </td>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Price.ToString("C")</td>
+                                    <td>
+                                        <!-- Quantity input field with name attribute to submit updated quantity -->
+                                        <input type="number" name="quantities[@item.ProductId]" value="@item.Quantity" min="1" class="form-control" style="width: 80px;" />
+                                    </td>
+                                    <td>@(item.Price * item.Quantity)</td>
+                                    <td>
+                                        <!-- Delete Button for Each Item -->
+                                        <a href="@Url.Action("DeleteProduct", new { productId = item.ProductId })" class="btn btn-danger btn-sm">Remove</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Buttons and Total Amount Row with Border -->
+            <div class="card mt-3 border-2 border-primary">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <!-- Left Side Buttons -->
+                    <div>
+                        <!-- Back Button -->
+                        <button type="button" class="btn btn-secondary me-3" onclick="history.back()">Back</button>
+
+                        <!-- Add More Products Button -->
+                        <a asp-controller="Employee" asp-action="Default" class="btn btn-primary">Add More Products</a>
+                    </div>
+
+                    <!-- Right Side: Update Quantity and Total Amount -->
+                    <div class="d-flex align-items-center border border-secondary p-3" style="background-color: silver;">
+                        <!-- Update Quantity Button -->
+                        <button type="submit" class="btn btn-success me-3">Update Quantity</button>
+
+                        <!-- Total Amount -->
+                        <h4 class="mb-0">
+                            Total Amount:
+                            <span class="text-danger">
+                                @Model.Sum(item => item.Price * item.Quantity).ToString("C")
+                            </span>
+                        </h4>
+                    </div>
+                </div>
+
+                <!-- Process to Checkout Button -->
+                <div class="card-footer text-end mt-3">
+                    <a href="@Url.Action("Checkout", "Cart")" class="btn btn-warning btn-lg">Proceed to Checkout</a>
+                </div>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            Your cart is empty.
+        </div>
+    }
+</div>

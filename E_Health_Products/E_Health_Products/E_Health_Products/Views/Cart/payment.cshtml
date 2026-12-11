@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Payment</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .payment-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-pay {
+            background-color: #3399cc;
+            color: #fff;
+        }
+
+            .btn-pay:hover {
+                background-color: #287ba6;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="payment-container">
+            <h3 class="text-center mb-4">Razorpay Payment</h3>
+            <form id="paymentForm">
+                <div class="mb-3">
+                    <label for="amount" class="form-label">Total Amount (₹)</label>
+                    <input type="text" class="form-control" id="amount" readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="orderId" class="form-label">Order ID</label>
+                    <input type="text" class="form-control" id="orderId" readonly>
+                </div>
+                <button type="button" class="btn btn-pay w-100" id="payButton">Pay Now</button>
+            </form>
+        </div>
+    </div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var totalAmount = parseFloat('@TempData["totalamount"]') || 0; // Ensure numeric value
+            var orderId = '@TempData["order"]';
+            var orderId2 = '@TempData["order2"]'; // Razorpay Order ID
+            $('#amount').val(totalAmount);
+            $('#orderId').val(orderId2);
+            if (!orderId) {
+                console.error("Order ID is missing. Please generate it via your backend.");
+                alert("An error occurred while preparing your payment. Please try again.");
+                return;
+            }
+
+            $('#payButton').click(function () {
+                if (!totalAmount || totalAmount <= 0) {
+                    alert("Invalid payment amount. Please try again.");
+                    return;
+                }
+                // debugger;
+                var options = {
+                    key: "rzp_test_mpvksD8JuRLQxD", // Your Razorpay API key
+                    amount: totalAmount * 100, // Convert to paise
+                    currency: "INR",
+                    name: "E-healthproducts",
+                    description: "Test Transaction",
+                    order_id: orderId, // Razorpay Order ID from backend
+                    handler: function (paymentResponse) {
+                       // console.log("Payment Successful:", paymentResponse);
+                        //alert("Payment Successful! Transaction ID: " + paymentResponse.razorpay_payment_id);
+                     
+                        // Send the payment ID to the backend
+                        fetch('/cart/ConfirmPayment', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                paymentId: paymentResponse.razorpay_payment_id,
+                                orderId: orderId2
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                // Redirect to the order confirmation page
+                                if (data.success) {
+                                    window.location.href = "/cart/OrderConfirmation?paymentId=" + paymentResponse.razorpay_payment_id;
+                                } else {
+                                    alert('Payment confirmation failed');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error confirming payment:', error);
+                                alert('An error occurred while confirming payment');
+                            });
+                    },
+                    prefill: {
+                        name: "Saddam Husen",
+                        email: "customer@example.com",
+                        contact: "9876543210"
+                    },
+                    theme: {
+                        color: "#3399cc"
+                    }
+                };
+
+                var rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response) {
+                    console.error("Payment Failed:", response);
+                    alert(
+                        "Payment failed!\n" +
+                        "Error Code: " + response.error.code + "\n" +
+                        "Description: " + response.error.description + "\n" +
+                        "Order ID: " + response.error.metadata.order_id
+                    );
+                });
+
+                rzp.open();
+            });
+        });
+    </script>
+</body>
+</html>
+
+

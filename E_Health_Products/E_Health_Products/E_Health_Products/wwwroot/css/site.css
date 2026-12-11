@@ -1,0 +1,90 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.banner {
+    background-image: url('/IMAGE/new-homebanner.webp'); /* Update the image path */
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    color: white;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-content {
+    background-color: rgba(0, 0, 0, 0.5); /* Optional dark overlay */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.banner .btn {
+    font-size: 1.25rem;
+}
+
+.w-50 {
+    width: 50%;
+}
+
+.custom-height {
+    height: 300px; /* or any height you need */
+}
+.custom-height {
+    height: 200px; /* Adjust to desired height */
+    object-fit: cover;
+}
+
+.carousel-item .row {
+    margin: 0;
+}
+
+.card {
+    border: none;
+}
+.img-fluid {
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.container .row {
+    align-items: center;
+}
+#address {
+    height: 50px; /* Standard height for input fields */
+}
+
+#getLocationBtn {
+    height: 50px; /* Match input field height */
+    padding: 0 0px; /* Adjust padding for better appearance */
+}

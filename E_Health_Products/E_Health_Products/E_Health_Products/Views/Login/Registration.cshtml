@@ -1,0 +1,149 @@
+﻿@model E_Health_Products.Models.tbl_employee
+
+@{
+    ViewData["Title"] = "SignUp";
+}
+
+<div class="container-fluid bg-gradient" style="background: linear-gradient(to right, #6a11cb, #2575fc); min-height: 100vh; padding: 50px;">
+    <div class="row justify-content-center">
+        <div class="col-10 col-md-8 col-lg-6 bg-light shadow-lg rounded p-4">
+            <div class="text-center mb-4">
+                <h1 class="text-primary">User Registration Form</h1>
+                <p class="text-secondary">Fill out the form below to create your account.</p>
+            </div>
+            <form method="post" asp-action="Registration" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label asp-for="Username" class="control-label text-primary">FullName</label>
+                    <input asp-for="Username" class="form-control border-primary" placeholder="Enter your FullName" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label text-primary">Email</label>
+                    <input asp-for="Email" class="form-control border-primary" placeholder="Enter your email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Pwd" class="control-label text-primary">Password</label>
+                    <input asp-for="Pwd" type="password" class="form-control border-primary" placeholder="Enter your password" />
+                    <span asp-validation-for="Pwd" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Confirmpwd" class="control-label text-primary">Confirm Password</label>
+                    <input asp-for="Confirmpwd" type="password" class="form-control border-primary" placeholder="Re-enter your password" />
+                    <span asp-validation-for="Confirmpwd" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Country" class="control-label text-primary">Country</label>
+                    <select asp-for="Country" class="form-control border-primary" id="countryDropdown">
+                        <option value="">Select Country</option>
+                    </select>
+                    <span asp-validation-for="Country" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="State" class="control-label text-primary">State</label>
+                    <select asp-for="State" class="form-control border-primary" id="stateDropdown">
+                        <option value="">Select State</option>
+                    </select>
+                    <span asp-validation-for="State" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="City" class="control-label text-primary">City</label>
+                    <select asp-for="City" class="form-control border-primary" id="cityDropdown">
+                        <option value="">Select City</option>
+                    </select>
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Gender" class="control-label text-primary">Gender</label>
+                    <div>
+                        <input type="radio" id="genderMale" name="Gender" value="Male" class="form-check-input" />
+                        <label for="genderMale" class="form-check-label">Male</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="genderFemale" name="Gender" value="Female" class="form-check-input" />
+                        <label for="genderFemale" class="form-check-label">Female</label>
+                    </div>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MaritalStatus" class="control-label text-primary">Marital Status</label>
+                    <div>
+                        <input type="radio" id="maritalStatusYes" name="MaritalStatus" value="YES" class="form-check-input" />
+                        <label for="maritalStatusYes" class="form-check-label">Yes</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="maritalStatusNo" name="MaritalStatus" value="No" class="form-check-input" />
+                        <label for="maritalStatusNo" class="form-check-label">No</label>
+                    </div>
+                    <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                </div>
+                <div class="form-group d-flex align-items-stretch">
+                    <button type="button" id="getLocationBtn" class="btn btn-primary me-1">
+                        📍 Get Location
+                    </button>
+                    <input asp-for="Address1" class="form-control border-primary flex-grow-1" placeholder="Enter your Address1" id="address" />
+                    <span asp-validation-for="Address1" class="text-danger ms-2"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Address2" class="control-label text-primary">Address2</label>
+                    <input asp-for="Address2" class="form-control border-primary" placeholder="Enter your Address2" />
+                    <span asp-validation-for="Address2" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Postalcode" class="control-label text-primary">Postalcode</label>
+                    <input asp-for="Postalcode" class="form-control border-primary" placeholder="Enter your Postalcode" />
+                    <span asp-validation-for="Postalcode" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MobileNo" class="control-label text-primary">MobileNo</label>
+                    <input asp-for="MobileNo" class="form-control border-primary" placeholder="Enter your MobileNo" />
+                    <span asp-validation-for="MobileNo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group text-center">
+                    <a asp-action="LoginNew" asp-controller="Employee" class="btn btn-outline-secondary mt-3">Back to Login</a>
+                    <input type="submit" value="Register" class="btn btn-primary btn-lg mt-3" />
+                </div>
+            </form>
+        </div>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/js/ddlpapulate.js"></script>
+        <script src="script.js"></script>
+        <script>
+            document.getElementById('getLocationBtn').addEventListener('click', function () {
+                const addressField = document.getElementById('address');
+
+                if (navigator.geolocation) {
+                    // Get user's location
+                    navigator.geolocation.getCurrentPosition(
+                        async (position) => {
+                            const { latitude, longitude } = position.coords;
+
+                            // Call reverse geocoding API to get the address
+                            const apiUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;
+                            try {
+                                const response = await fetch(apiUrl);
+                                const data = await response.json();
+                                if (data && data.display_name) {
+                                    addressField.value = data.display_name;
+                                } else {
+                                    addressField.value = "Address not found";
+                                }
+                            } catch (error) {
+                                console.error("Error fetching address:", error);
+                                addressField.value = "Error fetching address";
+                            }
+                        },
+                        (error) => {
+                            console.error("Geolocation error:", error);
+                            addressField.value = "Unable to retrieve location";
+                        }
+                    );
+                } else {
+                    addressField.value = "Geolocation is not supported by your browser";
+                }
+            });
+
+        </script>
+    </div>
+</div>

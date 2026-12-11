@@ -1,0 +1,149 @@
+﻿@model E_Health_Products.Models.User_login
+
+@{
+    ViewData["Title"] = "LoginNew";
+    Layout = "~/Views/Shared/_Layout_Login.cshtml";
+}
+@if (TempData["login1"] != null)
+{
+    <div class="alert alert-warning" role="alert">
+        @TempData["login1"]
+    </div>
+}
+@if (TempData["massage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["massage"]
+    </div>
+}
+@if (TempData["resetP"] != null)
+{
+    <div class="alert alert-warning" role="alert">
+        @TempData["resetP"]
+
+    </div>
+}
+
+<style>
+    /* Add your custom styles here */
+    .divider:after,
+    .divider:before {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #eee;
+    }
+</style>
+<div class="text-center">
+    <h1 class="text-info">User Login Here</h1>
+</div>
+<section class="vh-100">
+    <div class="container py-5 h-100">
+        <div class="row d-flex align-items-center justify-content-center h-100">
+            <div class="col-md-8 col-lg-7 col-xl-6">
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.svg"
+                     class="img-fluid" alt="Phone image">
+            </div>
+            <div class="col-md-7 col-lg-5 col-xl-5 offset-xl-1">
+                <form method="post" asp-action="LoginNew" asp-controller="Employee">
+                    <div class="form-group mb-4">
+                        <label asp-for="Email">Email address</label>
+                        <input asp-for="Email" class="form-control form-control-lg" autocomplete="off" id="emailInput" />
+                        <span asp-validation-for="Email" class="text-danger"></span> <!-- Email validation message -->
+                    </div>
+
+                    <!-- Password input -->
+                    <div class="form-group mb-4">
+                        <label asp-for="Password">Password</label>
+                        <input asp-for="Password" type="password" id="passwordInput" class="form-control form-control-lg" />
+                        <span asp-validation-for="Password" class="text-danger"></span> <!-- Password validation message -->
+                    </div>
+
+                    <!-- Remember me checkbox -->
+                    <div class="form-group">
+                        <input type="checkbox" id="rememberMe" onclick="togglePasswordVisibility()" />
+                        Remember Me
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="btn btn-primary btn-lg btn-block mb-4 btn-sm">LOGIN</button>
+                    <a class="btn btn-primary btn-sm font-weight-bold float-end ms-5" asp-action="Registration" asp-controller="Login">Sign Up</a>
+                    <!-- Centered 'Forgot Password?' link -->
+                    <div class="text-center mb-3">
+                        <a asp-action="ForgotPassword" asp-controller="Employee" class="btn btn-link">Forgot Password?</a>
+                    </div>
+
+                    <!-- Right-aligned 'Sign Up' button -->
+
+
+                    <div class="divider d-flex align-items-center my-4">
+                        <p class="text-center fw-bold mx-3 mb-0 text-muted">OR</p>
+                    </div>
+
+                    <a class="btn btn-primary btn-lg btn-block mb-4" style="background-color: #3b5998" href="#" onclick="openFacebookLoginPage()" role="button">
+                        <i class="fab fa-facebook-f me-2"></i>Continue with Facebook
+                    </a>
+                    <a class="btn btn-primary btn-lg btn-block" style="background-color: #55acee" href="https://www.instagram.com/accounts/login/" role="button">
+                        <i class="fab fa-instagram me-2"></i>Continue with Instagram
+                    </a>
+                </form>
+            </div>
+        </div>
+        <script>
+            function openFacebookLoginPage() {
+                // Replace 'YOUR_FACEBOOK_LOGIN_URL' with the actual Facebook login URL
+                var facebookLoginUrl = 'https://www.facebook.com/login/';
+                window.location.href = facebookLoginUrl;
+            }
+        </script>
+
+    </div>
+    @section Scripts {
+        <script>
+            function togglePasswordVisibility() {
+
+                var passwordInput = document.getElementById("passwordInput");
+                var rememberMe = document.getElementById("rememberMe");
+                if (rememberMe.checked) {
+                    passwordInput.type = "text"; // Show password
+                } else {
+                    passwordInput.type = "password"; // Hide password
+                }
+            }
+        </script>
+        <script>
+            $(document).ready(function () {
+
+                $("form").validate({
+                    rules: {
+                        Email: {
+                            required: true,
+                            email: true  // Ensures email format
+                        },
+                        Password: {
+                            required: true,
+                            minlength: 6  // Ensures password is at least 6 characters long
+                        }
+                    },
+                    messages: {
+                        Email: {
+                            required: "Please enter your email",
+                            email: "Please enter a valid email address"
+                        },
+                        Password: {
+                            required: "Please enter your password",
+                            minlength: "Your password must be at least 6 characters long"
+                        }
+                    },
+                    errorClass: "text-danger" // Adds the Bootstrap class for error styling
+                });
+            });
+        </script>
+        <!-- Add client-side validation scripts -->
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+
+</section>
+

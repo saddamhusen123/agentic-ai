@@ -1,0 +1,66 @@
+﻿@model CheckoutViewModel
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-danger">Checkout</h2>
+
+    @if (Model.CartItems.Any())
+    {
+        <form asp-action="ProcessCheckout" asp-controller="Cart" method="post">
+            <!-- Cart Summary -->
+            <div class="card border-2 border-primary">
+                <div class="card-header" style="background-color: olive; border-color: olive; color: white;">
+                    <h5 class="mb-0">Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>Product Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.CartItems.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@Model.CartItems[i].ProductURL" alt="@Model.CartItems[i].ProductName" class="img-fluid" style="max-width: 100px; max-height: 100px;" />
+                                    </td>
+                                    <td>@Model.CartItems[i].ProductName</td>
+                                    <td>@Model.CartItems[i].Price.ToString("C")</td>
+                                    <td>@Model.CartItems[i].Quantity</td>
+                                    <td>@(Model.CartItems[i].Price * Model.CartItems[i].Quantity)</td>
+                                    <input type="hidden" asp-for="CartItems[i].ProductName" />
+                                    <input type="hidden" asp-for="CartItems[i].Price" />
+                                    <input type="hidden" asp-for="CartItems[i].Quantity" />
+                                    <input type="hidden" asp-for="CartItems[i].ProductId" />
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment and Final Confirmation -->
+            <div class="card mt-3 border-2 border-primary">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <h4 class="mb-0">Total Amount: <span class="text-danger">@Model.TotalAmount.ToString("C")</span></h4>
+                    </div>
+                    <input type="hidden" asp-for="TotalAmount" />
+                    <button type="submit" class="btn btn-warning btn-lg">Proceed to Payment</button>
+                </div>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            Your cart is empty. <a href="@Url.Action("Index", "Home")">Go back to shopping.</a>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Address</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #333;
+            color: #fff;
+            padding-bottom: 20px;
+        }
+
+        .container {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .address-container {
+            background: #444;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+        }
+
+        .address-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .address-list {
+            flex: 0 0 63%; /* Take 60% of the row's width */
+            padding-right: 15px; /* Add spacing between the sections */
+        }
+
+        .shipping-form {
+            flex: 0 0 35%; /* Take 35% of the row's width */
+        }
+
+        .btn-add-new {
+            background: #28a745;
+            color: #fff;
+        }
+
+            .btn-add-new:hover {
+                background: #218838;
+            }
+
+        .btn-cancel {
+            background: #dc3545;
+            color: #fff;
+        }
+
+            .btn-cancel:hover {
+                background: #c82333;
+            }
+
+        .form-section {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .address-section {
+            width: 100%; /* Take the full width of the address list section */
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #555;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        .delivery-address-header {
+            color: red; /* Set the text color to red */
+            text-align: right; /* Align the text to the right */
+            margin-bottom: 15px; /* Adds space below the header */
+            font-size: 20px; /* Adjust the font size as needed */
+        }
+
+        .billing-address-heading {
+            color: orange;
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+    <div class="container">
+        <div class="address-container">
+            <h3 class="text-center mb-6">Shipping Address</h3>
+            
+            <div class="row">
+                <!-- Address List Section -->
+                <div class="address-list" id="addressList">
+                    <h5 class="delivery-address-header">Select a Delivery Address</h5>
+                    <div class="row">
+                        <div class="address-list" id="addressList">
+                            <h5 class="billing-address-heading">Billing Address</h5>
+                            <div class="address-section" id="defaultAddressSection" style="position: relative; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+                                <!-- Radio Button positioned at the top-right corner -->
+                                <input type="radio" class="select-address" name="addressRadio" style="position: absolute; top: 10px; right: 10px;" />
+
+                                <label id="labelUsername">Name: N/A</label><br>
+                                <label id="labelAddress1">Address Line 1: N/A</label><br>
+                                <label id="labelAddress2">Address Line 2: N/A</label><br>
+                                <label id="labelCountry">Country: N/A</label><br>
+                                <label id="labelState">State: N/A</label><br>
+                                <label id="labelCity">City: N/A</label><br>
+                                <label id="labelEmail">Email: N/A</label><br>
+                               <label id="labelMobileNo">Mobile No: N/A</label><br>
+                                <label id="labelPostalCode">Postal Code: N/A</label><br>
+                            </div>
+
+                            <h5 style="color: red;">Shipping Addresses</h5>
+                            <div class="row" id="dynamicAddressList">
+                                <!-- Dynamically added address sections will look like this -->
+                                <div class="address-section col-md-3">
+                                    <label>Name: N/A</label><br>
+                                    <label>Address: N/A</label><br>
+                                    <label>Country: N/A</label><br>
+                                    <label>State: N/A</label><br>
+                                    <label>City: N/A</label><br>
+                                    <label>Postal Code: N/A</label><br>
+                                    <label>Phone: N/A</label><br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Address Section -->
+                <div class="shipping-form">
+                    <div class="form-section" id="addAddressSection" style="display: none;">
+                        <h5>Add New Shipping Address</h5>
+                        <form id="addressForm" method="post">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="address" name="Address" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="country" class="form-label">Country</label>
+                                <select class="form-control" id="countryDropdown" name="Country">
+                                    <option value="India">India</option>
+                                    <option value="USA">USA</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <select class="form-control" id="stateDropdown" name="State">
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="California">California</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <select class="form-control" id="cityDropdown" name="City">
+                                    <option value="">Select City</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Los Angeles">Los Angeles</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="postalCode" class="form-label">Postal/Zip Code</label>
+                                <input type="text" class="form-control" id="postalCode" name="PostalCode" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="text" class="form-control" id="phone" name="Phone" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-cancel" id="cancelAdd">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Button Section: Horizontal alignment of buttons -->
+                <div class="d-flex justify-content-center mt-2" style="flex-wrap: nowrap;">
+                    <!-- Add New Address Button -->
+                    <button class="btn btn-primary mr-2" id="addNewAddress">Add New Address</button>
+                    <!-- Continue Button -->
+                    <button class="btn btn-success" id="continueButton">Continue</button>
+                </div>
+            </div>
+
+
+            <script src="~/lib/jquery/dist/jquery.min.js"></script>
+            <script src="~/js/ddlpapulate.js"></script>
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+            <script>
+                $(document).ready(function () {
+                    fetchDefaultAddress();
+                    fetchShippingAddress();
+
+                    // Declare the shippingAddresses array to store the fetched addresses
+                    let shippingAddresses = [];
+
+                    // Fetch default address
+                    function fetchDefaultAddress() {
+                        // alert("Fetching default address...");
+
+                        const userEmail = '@TempData["ses"]'; // Replace this with actual logic if needed
+                        console.log("User email:", userEmail);
+
+                        $.ajax({
+                            url: `/Login/billingaddress?email=${encodeURIComponent(userEmail)}`,
+                            type: 'GET',
+                            dataType: 'json',
+                            success: function (response) {
+                                // alert("Default address fetched successfully!");
+                                console.log("Response:", response);
+
+                                if (Array.isArray(response) && response.length > 0) {
+                                    const data1 = response[0]; // Access the first object in the array
+                                    // debugger;
+                                    // Update default address labels
+                                    $('#labelUsername').text("Name: " + (data1.username || "N/A"));
+                                    $('#labelAddress1').text("Address Line 1: " + (data1.address1 || "N/A"));
+                                    $('#labelAddress2').text("Address Line 2: " + (data1.address2 || "N/A"));
+                                    $('#labelCountry').text("Country: " + (data1.country || "N/A"));
+                                    $('#labelState').text("State: " + (data1.state || "N/A"));
+                                    $('#labelCity').text("City: " + (data1.city || "N/A"));
+                                    $('#labelEmail').text("Email: " + (data1.email || "N/A"));
+                                    $('#labelMobileNo').text("Mobile No: " + (data1.mobileNo || "N/A"));
+                                    $('#labelPostalCode').text("Postal Code: " + (data1.postalcode || "N/A"));
+                                } else {
+                                    console.log("No default address found.");
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error fetching default address:", error);
+                                // alert("Failed to fetch default address.");
+                            }
+                        });
+                    }
+
+                    // Fetch and render shipping addresses
+                    function fetchShippingAddress() {
+                        // alert("Fetching shipping addresses...");
+                        const Orderid = '@TempData["orderid"]';
+                        $.ajax({
+                            url: '/Login/GetShippingAddress',
+                            type: 'GET',
+                            success: function (data) {
+                                console.log("Shipping address response:", data);
+
+                                if (Array.isArray(data)) {
+                                    shippingAddresses = data; // Store the fetched addresses in the global array
+
+                                    // Clear existing dynamic addresses
+                                    $('#dynamicAddressList').empty();
+
+                                    // Dynamically add shipping addresses
+                                    data.forEach((address) => {
+                                        const addressHTML = `
+                                        <div class="address-section col-md-3 position-relative" style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;" data-id="${address.id}">
+                                            <!-- Checkbox in the top right corner -->
+                                           <input type="radio" class="select-address" name="addressRadio" style="position: absolute; top: 10px; right: 10px;" />
+                                            <!-- Address details -->
+                                            <label>Name: ${address.name || "N/A"}</label><br>
+                                            <label>Address: ${address.address || "N/A"}</label><br>
+                                            <label>Country: ${address.country || "N/A"}</label><br>
+                                            <label>State: ${address.state || "N/A"}</label><br>
+                                            <label>City: ${address.city || "N/A"}</label><br>
+                                            <label>Postal Code: ${address.postalCode || "N/A"}</label><br>
+                                            <label>Phone: ${address.phone || "N/A"}</label><br>
+
+                                            <!-- Buttons in the bottom right corner -->
+                                            <div class="button-group position-absolute" style="bottom: 10px; right: 10px;">
+                                                <button class="btn btn-primary edit-address">Edit</button>
+                                                <button class="btn btn-danger remove-address">Remove</button>
+                                            </div>
+                                        </div>`;
+                                        $('#dynamicAddressList').append(addressHTML);
+                                    });
+                                } else {
+                                    console.log("No shipping addresses found.");
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error fetching shipping addresses:", error);
+                                // alert("Failed to fetch shipping addresses.");
+                            }
+                        });
+                    }
+
+                    // Add new shipping address
+                    $('#addressForm').submit(function (e) {
+                        e.preventDefault();
+
+                        const userEmail = '@TempData["ses"]';
+                        const formData = $(this).serialize() + `&email=${userEmail}`;
+
+                        $.ajax({
+                            url: '/Login/AddshippingAddress',
+                            type: 'POST',
+                            data: formData,
+                            success: function () {
+                                alert('Address added successfully!');
+                                $('#addressForm')[0].reset();
+                                $('#addAddressSection').hide();
+                                $('.address-list').show();
+                                fetchShippingAddress(); // Refresh shipping addresses
+                            },
+                            error: function () {
+                                // alert('Failed to add address.');
+                            }
+                        });
+                    });
+
+                    // Edit address
+                    $(document).on('click', '.edit-address', function () {
+                        const parentDiv = $(this).closest('.address-section');
+
+                        // Get the address ID from the data-id attribute
+                        const shippingId = parentDiv.data('id');
+                        console.log("Shipping ID:", shippingId); // Debugging
+
+                        // Extract address details
+                        const name = parentDiv.find('label:contains("Name:")').text().replace('Name: ', '').trim();
+                        const address = parentDiv.find('label:contains("Address:")').text().replace('Address: ', '').trim();
+                        const country = parentDiv.find('label:contains("Country:")').text().replace('Country: ', '').trim();
+                        const state = parentDiv.find('label:contains("State:")').text().replace('State: ', '').trim();
+                        const city = parentDiv.find('label:contains("City:")').text().replace('City: ', '').trim();
+                        const postalCode = parentDiv.find('label:contains("Postal Code:")').text().replace('Postal Code: ', '').trim();
+                        const phone = parentDiv.find('label:contains("Phone:")').text().replace('Phone: ', '').trim();
+
+                        // Show the form for editing
+                        $('#addAddressSection').show();
+                        $('.address-list').hide();
+
+                        // Populate the form with the extracted data
+                        $('#name').val(name);
+                        $('#address').val(address);
+                        $('#postalCode').val(postalCode);
+                        $('#phone').val(phone);
+
+                        // Set the selected country, state, and city in the dropdowns
+                        $('#countryDropdown').val(country); // Set selected country
+                        $('#stateDropdown').val(state); // Set selected state
+                        $('#cityDropdown').val(city); // Set selected city
+
+                        // Attach the submit event to the form
+                        $('#addressForm').off('submit').on('submit', function (e) {
+                            e.preventDefault();
+
+                            const userEmail = '@TempData["ses"]'; // Replace with actual email if needed
+                            const formData = $(this).serialize() + `&email=${userEmail}&id=${shippingId}`;
+                            console.log("Form Data:", formData); // Debugging
+
+                            $.ajax({
+                                url: '/Login/EditShippingAddress', // Adjust the endpoint if necessary
+                                type: 'POST',
+                                data: formData,
+                                success: function (response) {
+                                    alert('Address updated successfully!');
+                                    $('#addressForm')[0].reset();
+                                    $('#addAddressSection').hide();
+                                    $('.address-list').show();
+                                    fetchShippingAddress(); // Refresh the list
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error("Error updating address:", error);
+                                    // alert('Failed to update address.');
+                                }
+                            });
+                        });
+                    });
+                    $(document).on('click', '.remove-address', function () {
+                        const parentDiv = $(this).closest('.address-section');
+                        const shippingId = parentDiv.data('id');  // Get the shipping ID from the data-id attribute
+
+                        if (confirm('Are you sure you want to remove this address?')) {
+                            // Send AJAX request to delete the address by shipping ID
+                            $.ajax({
+                                url: '/Login/DeleteShippingAddress',  // Adjust the URL to the correct endpoint
+                                type: 'POST',
+                                data: { id: shippingId },  // Send the shippingId to the server
+                                success: function (response) {
+                                    alert('Address deleted successfully!');
+                                    parentDiv.remove();  // Remove the address section from the DOM
+                                    fetchShippingAddress();  // Optionally, refresh the list of shipping addresses
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error("Error deleting address:", error);
+                                    alert('Failed to delete the address.');
+                                }
+                            });
+                        }
+                    });
+                    // Remove button handler
+                    $(document).on('click', '.remove-address', function () {
+                        // if (confirm('Are you sure you want to remove this address?')) {
+                            $(this).closest('.address-section').remove();
+                        // }
+                    });
+                });
+                $('#addNewAddress').click(function () {
+                    $('.address-list').hide();  // Hide the address list
+                    $('#addAddressSection').show();  // Show the form to add a new address
+                });
+
+                // Cancel adding new address and show the address list again
+                $('#cancelAdd').click(function () {
+                    $('#addAddressSection').hide();  // Hide the add address form
+                    $('.address-list').show();  // Show the address list
+                });
+                document.getElementById("continueButton").addEventListener("click", function () {
+                    // Get the selected radio button's parent address section
+                    const selectedAddress = $('.select-address:checked').closest('.address-section');
+
+                    if (selectedAddress.length === 0) {
+                        alert('Please select an address before continuing.');
+                        return;
+                    }
+                   
+                    // Extract address details from the selected address
+                    const orderDetails = {
+                        name: selectedAddress.find('label:contains("Name:")').text().replace('Name: ', '').trim(),
+                        address: selectedAddress.find('label:contains("Address:")').text().replace('Address: ', '').trim(),
+                        country: selectedAddress.find('label:contains("Country:")').text().replace('Country: ', '').trim(),
+                        state: selectedAddress.find('label:contains("State:")').text().replace('State: ', '').trim(),
+                        city: selectedAddress.find('label:contains("City:")').text().replace('City: ', '').trim(),
+                        postalCode: selectedAddress.find('label:contains("Postal Code:")').text().replace('Postal Code: ', '').trim(),
+                        phone: selectedAddress.find('label:contains("Phone:")').text().replace('Phone: ', '').trim(),
+                        mobileNo: selectedAddress.find('label:contains("Mobile No:")').text().replace('Mobile No: ', '').trim(),
+                        address1: selectedAddress.find('label:contains("Address Line 1:")').text().replace('Address Line 1: ', '').trim(), // Fixed selector
+                        address2: selectedAddress.find('label:contains("Address Line 2:")').text().replace('Address Line 2: ', '').trim(), // Fixed selector
+                        orderId: '@TempData["order3"]' // Retrieve Order ID from TempData
+                    };
+
+                    console.log("Order Details:", orderDetails);
+
+                    // Send selected address data to the server for insertion into the OrderDetails table
+                    $.ajax({
+                        url: '/Cart/InsertOrderDetails', // Adjust the endpoint if necessary
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(orderDetails), // Send the order details as JSON
+                        success: function (response) {
+                           // alert('Order details saved successfully!');
+                            window.location.href = '/Cart/payment'; // Redirect to the payment page
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error inserting order details:", error);
+                            alert('Failed to save order details.');
+                        }
+                    });
+                });
+            </script>
+        </div>
+    </div>
+
+</body>
+</html>

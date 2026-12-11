@@ -1,0 +1,103 @@
+﻿@model E_Health_Products.Models.tbl_employee
+
+<h1>New Registration Form</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* <div class="form-group">
+            <label asp-for="UserId" class="control-label"></label>
+            <input asp-for="UserId" class="form-control" />
+            <span asp-validation-for="UserId" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <label asp-for="Username" class="control-label"></label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Pwd" class="control-label"></label>
+                <input asp-for="Pwd" class="form-control" />
+                <span asp-validation-for="Pwd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Confirmpwd" class="control-label"></label>
+                <input asp-for="Confirmpwd" class="form-control" />
+                <span asp-validation-for="Confirmpwd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Country" class="control-label"></label>
+                <select asp-for="Country" class="form-control" id="countryDropdown">
+                    <option value="">Select Country</option>
+                </select>
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="State" class="control-label"></label>
+                <select asp-for="State" class="form-control" id="stateDropdown">
+                    <option value="">Select State</option>
+                </select>
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="City" class="control-label"></label>
+                <select asp-for="City" class="form-control" id="cityDropdown">
+                    <option value="">Select City</option>
+                </select>
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Gender" class="control-label"></label>
+                <div>
+                    <input type="radio" id="genderMale" name="Gender" value="Male" class="form-check-input" />
+                    <label for="genderMale" class="form-check-label">Male</label>
+                </div>
+                <div>
+                    <input type="radio" id="genderFemale" name="Gender" value="Female" class="form-check-input" />
+                    <label for="genderFemale" class="form-check-label">Female</label>
+                </div>
+
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaritalStatus" class="control-label"></label>
+                <div>
+                    <input type="radio" id="maritalStatusYes" name="MaritalStatus" value="YES" class="form-check-input" />
+                    <label for="maritalStatusYes" class="form-check-label">Yes</label>
+                </div>
+                <div>
+                    <input type="radio" id="maritalStatusNo" name="MaritalStatus" value="No" class="form-check-input" />
+                    <label for="maritalStatusNo" class="form-check-label">No</label>
+                </div>
+                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+
+        </form>
+    </div>
+
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/ddlpapulate.js"></script>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+

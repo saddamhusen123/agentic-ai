@@ -1,0 +1,59 @@
+﻿@model E_Health_Products.Models.SliderItem
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid" />
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h2 class="text-danger">@Model.Title</h2>
+            <p>@Model.Discreption</p>
+
+            <div class="d-flex align-items-center mb-3">
+                <p class="me-3" style="color: olive;">
+                    <strong>Price:</strong> <span style="color: black;">$@Model.Price</span>
+                </p>
+                <div class="vr me-3"></div> <!-- Vertical divider -->
+                <p style="color: olive;">
+                    <strong>Weight:</strong> <span style="color: black;">@Model.ItemWeight kg</span>
+                </p>
+            </div>
+
+            <!-- Quantity Dropdown and Buttons -->
+            <div class="form-group d-flex align-items-center">
+                <label for="quantity" class="me-2"><strong>Quantity</strong></label>
+                <select id="quantity" class="form-control me-3" style="width: 100px;">
+                    @for (int i = 1; i <= 10; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+                <button type="button" class="btn me-2" style="background-color: olive; border-color: olive; color: white;" onclick="addToCart()">Add to Cart</button>
+                <button type="button" class="btn me-2" style="background-color: red; border-color: red; color: white;" onclick="buyNow()">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function buyNow() {
+        const quantity = document.getElementById("quantity").value;
+
+        // Redirect to the cart page with the product details
+        window.location.href = `/Cart/BuyNow?productId=@Model.Id&quantity=${quantity}`;
+    }
+
+    function addToCart() {
+        const quantity = document.getElementById("quantity").value;
+
+        // Implement your Add to Cart logic here (AJAX or redirection)
+        alert(`Added to cart: Quantity - ${quantity}`);
+    }
+</script>

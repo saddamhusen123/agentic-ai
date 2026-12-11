@@ -1,0 +1,142 @@
+﻿@model IEnumerable<E_Health_Products.Models.tbl_employee>
+
+@if (TempData["login"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["login"]
+    </div>
+}
+
+@if (TempData["msgdelete"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["msgdelete"]
+        TempData["msgpro"]
+
+    </div>
+}
+@if (TempData["mgsUpdate"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["mgsUpdate"]
+
+    </div>
+}
+@if (TempData["msgpro"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["msgpro"]
+
+    </div>
+}
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table table-bordered" id="Mytable">
+    <thead>
+        <tr style="background-color:aqua">
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Username)
+            </th>
+            @*  <th>
+            @Html.DisplayNameFor(model => model.Pwd)
+            </th>
+            <th>
+            @Html.DisplayNameFor(model => model.Confirmpwd)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Country)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.State)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.City)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaritalStatus)
+            </th>
+            <th>
+                Profile Image
+            </th>
+            <th>
+                Document File
+            </th>
+            <th>OPRATION</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Username)
+                </td>
+                @*  <td>
+            @Html.DisplayFor(modelItem => item.Pwd)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.Confirmpwd)
+            </td> *@
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Country)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.State)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.City)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Gender)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaritalStatus)
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageFile))
+                    {
+                        <img src="@Url.Content(item.ImageFile)" alt="Profile Image" width="50" height="50" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Docfile))
+                    {
+                        // Ensure the path is relative to the root of the application
+                        var updatedFilePath = Url.Content($"~/Docs/{System.IO.Path.GetFileName(item.Docfile)}");
+                        <a href="@updatedFilePath" target="_blank">@System.IO.Path.GetFileName(item.Docfile)</a>
+                    }
+                    else
+                    {
+                        <span>No Document</span>
+                    }
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Update", new { id = item.UserId, gender = item.Gender })
+                    @Html.ActionLink("Details", "Details", new { id = item.UserId }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.UserId })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
